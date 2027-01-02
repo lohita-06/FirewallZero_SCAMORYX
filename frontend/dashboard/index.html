@@ -1,0 +1,1971 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCAMORYX | Security Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>SCAMORYX</h2>
+            <p>Security Intelligence</p>
+        </div>
+
+        <div class="nav-dropdown">
+            <div class="menu-toggle">
+                <span class="hamburger-icon">☰</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-section="overview">Overview</a>
+            <a href="#" class="nav-link" data-section="threat-detection">Threat Detection</a>
+            <a href="#" class="nav-link" data-section="log-anomalies">Log Anomalies</a>
+            <a href="#" class="nav-link" data-section="correlation">Incident Correlation</a>
+            <a href="#" class="nav-link" data-section="reports">Incident Reports</a>
+            <a href="#" class="nav-link" data-section="evidence">Evidence Management</a>
+            <a href="#" class="nav-link" data-section="history">Detection History</a>
+            <a href="#" class="nav-link" data-section="duplicates">Duplicate Threats</a>
+            <a href="#" class="nav-link" data-section="campaigns">Campaign Detection</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>SCAMORYX</span>
+            <small>Unified Threat Detection</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Monitor, investigate and manage security threats.</p>
+            </div>
+        </header>
+
+
+        <!-- ================================= -->
+        <!-- 1. OVERVIEW -->
+        <!-- ================================= -->
+
+        <section id="dashboard-content" class="page-section">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here's your security activity at a glance.</p>
+                </div>
+                <span class="dashboard-date" id="dashboard-date"></span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Scans</p>
+                    <h2 id="total-scans">0</h2>
+                    <span>URL, Email and QR scans</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Incidents</p>
+                    <h2 id="total-incidents">0</h2>
+                    <span>Recorded security incidents</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>High Risk Incidents</p>
+                    <h2 id="high-risk">0</h2>
+                    <span>Require attention</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Log Anomalies</p>
+                    <h2 id="total-anomalies">0</h2>
+                    <span>Unusual authentication activity</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Duplicate Threats</p>
+                    <h2 id="total-duplicates">0</h2>
+                    <span>Potentially repeated threats</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Campaigns</p>
+                    <h2 id="total-campaigns">0</h2>
+                    <span>Related threat groups</span>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Recent Incidents</h3>
+                        <span>Latest activity</span>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-icon">🛡️</div>
+                        <h4>No incidents recorded yet</h4>
+                        <p>Security incidents will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-heading">
+                        <h3>Recent Detections</h3>
+                        <span>Latest scans</span>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-icon">🔍</div>
+                        <h4>No detections available</h4>
+                        <p>Your scan results will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 2. THREAT DETECTION -->
+        <!-- ================================= -->
+
+        
+<!-- ================================= -->
+<!-- 2. THREAT DETECTION -->
+<!-- ================================= -->
+
+<section id="threat-detection-page" class="page-section" hidden>
+
+    <div class="welcome-section">
+        <div>
+            <h2>Threat Detection</h2>
+            <p>Analyse URLs, emails and QR codes for potential security threats.</p>
+        </div>
+    </div>
+
+    <div class="scan-grid">
+
+        <!-- URL SCANNING -->
+
+        <div class="scan-card">
+
+            <div class="scan-icon">🌐</div>
+
+            <h3>URL Threat Detection</h3>
+
+            <p>Inspect website addresses, suspicious domains and URL structures.</p>
+
+            <form id="url-scan-form" class="scan-form">
+
+                <label for="url-input">Website URL</label>
+
+                <input
+                    type="url"
+                    id="url-input"
+                    name="scanned_url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <label for="url-source">Scan Source</label>
+
+                <select
+                    id="url-source"
+                    name="scan_source"
+                    required
+                >
+                    <option value="manual_input">Manual Input</option>
+                    <option value="browser_page">Browser Page</option>
+                </select>
+
+                <button type="submit">Scan URL</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- EMAIL SCANNING -->
+
+        <div class="scan-card">
+
+            <div class="scan-icon">✉️</div>
+
+            <h3>Email Threat Detection</h3>
+
+            <p>Inspect sender details, email content, headers and embedded links.</p>
+
+            <form id="email-scan-form" class="scan-form">
+
+                <label for="sender-email">Sender Email</label>
+
+                <input
+                    type="email"
+                    id="sender-email"
+                    name="sender_email"
+                    placeholder="sender@example.com"
+                    required
+                >
+
+                <label for="sender-name">Sender Display Name</label>
+
+                <input
+                    type="text"
+                    id="sender-name"
+                    name="display_name"
+                    placeholder="Sender name"
+                >
+
+                <label for="reply-to-email">Reply-To Email</label>
+
+                <input
+                    type="email"
+                    id="reply-to-email"
+                    name="reply_to"
+                    placeholder="Reply-to address"
+                >
+
+                <label for="email-subject">Email Subject</label>
+
+                <input
+                    type="text"
+                    id="email-subject"
+                    name="email_subject"
+                    placeholder="Enter email subject"
+                    required
+                >
+
+                <label for="email-body">Email Body</label>
+
+                <textarea
+                    id="email-body"
+                    name="email_body"
+                    placeholder="Paste the email content here..."
+                    required
+                ></textarea>
+
+                <label for="email-headers">Email Headers (Optional)</label>
+
+                <textarea
+                    id="email-headers"
+                    name="headers"
+                    placeholder="Paste available email headers here..."
+                ></textarea>
+
+                <label for="embedded-urls">Embedded URLs (Optional)</label>
+
+                <textarea
+                    id="embedded-urls"
+                    name="embedded_urls"
+                    placeholder="Enter URLs, one per line..."
+                ></textarea>
+
+                <button type="submit">Scan Email</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- QR SCANNING -->
+
+        <div class="scan-card">
+
+            <div class="scan-icon">▦</div>
+
+            <h3>QR Code Detection</h3>
+
+            <p>
+                Inspect QR codes, including website destinations and
+                UPI/payment information.
+            </p>
+
+            <form id="qr-scan-form" class="scan-form">
+
+                <label for="qr-image">Upload QR Image</label>
+
+                <input
+                    type="file"
+                    id="qr-image"
+                    name="qr_image"
+                    accept="image/png, image/jpeg, image/webp"
+                    required
+                >
+
+                <label for="qr-source">QR Source</label>
+
+                <select
+                    id="qr-source"
+                    name="qr_source"
+                    required
+                >
+                    <option value="upload">Image Upload</option>
+                    <option value="browser_page">Browser Page</option>
+                </select>
+
+                <button type="submit">Scan QR Code</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCAN STATUS -->
+
+    <div
+        id="scan-status"
+        class="scan-status"
+        aria-live="polite"
+    >
+        <h3>Scan Status</h3>
+        <p>No scan has been submitted yet.</p>
+    </div>
+
+
+    <!-- COMMON SCAN RESULT STRUCTURE -->
+
+    <div id="scan-result" class="dashboard-card">
+
+        <div class="card-heading">
+            <h3>Analysis Results</h3>
+            <span id="result-status">Awaiting scan</span>
+        </div>
+
+        <div class="empty-state" id="scan-result-empty">
+
+            <div class="empty-icon">🛡️</div>
+
+            <h4>No analysis results available</h4>
+
+            <p>
+                Submit a URL, email or QR code to view its analysis
+                when scanning functionality is connected.
+            </p>
+
+        </div>
+
+
+        <!-- These fields will be populated from the backend later. -->
+
+        <div id="scan-result-details" hidden>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Risk Score</p>
+                    <h2 id="result-risk-score">—</h2>
+                    <span>Potential risk estimate</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Confidence Score</p>
+                    <h2 id="result-confidence-score">—</h2>
+                    <span>Evidence confidence</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Risk Level</p>
+                    <h2 id="result-risk-level">—</h2>
+                    <span>Assessment severity</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Final Verdict</p>
+                    <h2 id="result-verdict">—</h2>
+                    <span>Analysis conclusion</span>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <h3>Scan Information</h3>
+
+                <p>Scan ID: <span id="result-scan-id">—</span></p>
+
+                <p>Scan Type: <span id="result-scan-type">—</span></p>
+
+                <p>Scanned At: <span id="result-scanned-at">—</span></p>
+
+                <p>Scoring Version: <span id="result-scoring-version">—</span></p>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <h3>Threat Categories</h3>
+
+                <div id="result-threat-categories">
+                    Not available
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <h3>Findings</h3>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Rule ID</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Severity</th>
+                                <th>Points</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="result-findings-body">
+
+                            <tr>
+                                <td colspan="6">No findings available.</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <div class="dashboard-card">
+
+                    <h3>Checks Performed</h3>
+
+                    <ul id="result-checks-performed">
+                        <li>Not available</li>
+                    </ul>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <h3>Checks Unavailable</h3>
+
+                    <ul id="result-checks-unavailable">
+                        <li>Not available</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <h3>Recommended Actions</h3>
+
+                <ul id="result-recommended-actions">
+                    <li>Not available</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ================================= -->
+        <!-- 3. LOG ANOMALIES -->
+        <!-- ================================= -->
+
+       
+<!-- ================================= -->
+<!-- 3. LOG ANOMALIES -->
+<!-- ================================= -->
+
+<section id="log-anomalies-page" class="page-section" hidden>
+
+    <div class="welcome-section">
+        <div>
+            <h2>Log Anomaly Detection</h2>
+            <p>Analyse authentication events and identify unusual login activity.</p>
+        </div>
+    </div>
+
+
+    <!-- LOG INPUT -->
+
+    <div class="dashboard-card">
+
+        <div class="card-heading">
+            <h3>Authentication Log Analysis</h3>
+            <span class="status-badge">Input Required</span>
+        </div>
+
+        <p>
+            Submit authentication events in JSON format for analysis.
+        </p>
+
+        <form id="log-analysis-form">
+
+            <label for="log-events">Authentication Events (JSON)</label>
+
+            <textarea
+                id="log-events"
+                name="events"
+                rows="12"
+                placeholder='[
+  {
+    "user_id": "USER001",
+    "timestamp": "2027-01-01T10:30:00Z",
+    "login_status": "failed",
+    "ip_address": "192.0.2.10"
+  },
+  {
+    "user_id": "USER001",
+    "timestamp": "2027-01-01T10:32:00Z",
+    "login_status": "success",
+    "ip_address": "192.0.2.10"
+  }
+]'
+                required
+            ></textarea>
+
+            <p class="input-hint">
+                Provide events using the agreed JSON structure.
+                Example values are illustrative, not actual security findings.
+            </p>
+
+            <button type="submit">Analyse Logs</button>
+
+        </form>
+
+        <div
+            id="log-analysis-status"
+            class="scan-status"
+            aria-live="polite"
+        >
+            No log analysis submitted yet.
+        </div>
+
+    </div>
+
+
+    <!-- ANOMALY OVERVIEW -->
+
+    <div class="section-heading">
+        <h3>Anomaly Overview</h3>
+        <p>Summary of authentication-log analysis.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Events</p>
+            <h2 id="log-total-events">—</h2>
+            <span>Submitted authentication events</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Failed Logins</p>
+            <h2 id="log-failed-events">—</h2>
+            <span>Failed authentication events</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Successful Logins</p>
+            <h2 id="log-success-events">—</h2>
+            <span>Successful authentication events</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Detected Anomalies</p>
+            <h2 id="log-total-anomalies">—</h2>
+            <span>Reported anomaly records</span>
+        </div>
+
+    </div>
+
+
+    <!-- ANOMALY CATEGORIES -->
+
+    <div class="dashboard-card">
+
+        <h3>Anomaly Categories</h3>
+
+        <div id="anomaly-category-list" class="empty-state">
+
+            <div class="empty-icon">📊</div>
+
+            <h4>No anomaly categories available</h4>
+
+            <p>
+                Category summaries will appear after log analysis.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ANOMALY FINDINGS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-heading">
+            <h3>Detected Anomalies</h3>
+            <span id="anomaly-result-count">0 Records</span>
+        </div>
+
+        <div class="table-container">
+
+            <table id="anomaly-table">
+
+                <thead>
+                    <tr>
+                        <th>Anomaly ID</th>
+                        <th>Category</th>
+                        <th>Severity</th>
+                        <th>User ID</th>
+                        <th>Evidence</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+
+                <tbody id="anomaly-table-body">
+
+                    <tr>
+                        <td colspan="6">
+                            No anomaly records available.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- RISK ASSESSMENT -->
+
+    <div class="dashboard-card">
+
+        <h3>Log Risk Assessment</h3>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Risk Score</p>
+                <h2 id="log-risk-score">—</h2>
+                <span>Potential risk estimate</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Risk Level</p>
+                <h2 id="log-risk-level">—</h2>
+                <span>Assessment severity</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Confidence Score</p>
+                <h2 id="log-confidence-score">—</h2>
+                <span>Evidence confidence</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Final Verdict</p>
+                <h2 id="log-final-verdict">—</h2>
+                <span>Analysis conclusion</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECOMMENDED ACTIONS -->
+
+    <div class="dashboard-card">
+
+        <h3>Recommended Actions</h3>
+
+        <div id="log-recommended-actions">
+
+            <p>
+                Recommendations will appear after authentication-log analysis.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ================================= -->
+        <!-- 4. INCIDENT CORRELATION -->
+        <!-- ================================= -->
+
+        <!-- PAGE 4: CROSS-CHANNEL INCIDENT CORRELATION -->
+<section id="correlation-page" class="page-section" hidden>
+
+    <div class="page-header">
+        <div>
+            <h1>Cross-Channel Incident Correlation</h1>
+            <p>
+                Identify and review relationships between suspicious
+                activity detected across different channels.
+            </p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🔗</div>
+            <div class="stat-info">
+                <h3>Total Correlations</h3>
+                <p id="total-correlations">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔍</div>
+            <div class="stat-info">
+                <h3>Related Scans</h3>
+                <p id="related-scans">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+                <h3>Related Anomalies</h3>
+                <p id="related-anomalies">0</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HOW CORRELATION WORKS -->
+    <div class="content-card">
+
+        <div class="card-header">
+            <h2>Correlation Overview</h2>
+            <span class="status-badge">Monitoring</span>
+        </div>
+
+        <p>
+            Correlation analysis examines available scan and anomaly
+            records to identify possible relationships between events.
+            A relationship is not automatically proof of a coordinated attack.
+        </p>
+
+        <div class="correlation-flow">
+
+            <div class="correlation-node">
+                <span>🌐</span>
+                <h4>URL Scans</h4>
+                <p>Suspicious links</p>
+            </div>
+
+            <div class="correlation-node">
+                <span>📧</span>
+                <h4>Email Scans</h4>
+                <p>Suspicious messages</p>
+            </div>
+
+            <div class="correlation-node">
+                <span>📱</span>
+                <h4>QR Scans</h4>
+                <p>Decoded destinations</p>
+            </div>
+
+            <div class="correlation-node">
+                <span>📊</span>
+                <h4>Log Anomalies</h4>
+                <p>Unusual activity</p>
+            </div>
+
+        </div>
+
+        <div class="correlation-note">
+            <strong>Note:</strong>
+            Correlations will appear here only when sufficient
+            records and matching evidence are available.
+        </div>
+
+    </div>
+
+    <!-- CORRELATION RECORDS -->
+    <div class="content-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Correlation Records</h2>
+                <p>Review identified relationships between security events.</p>
+            </div>
+
+            <span id="correlation-count" class="count-label">
+                0 Records
+            </span>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Correlation ID</th>
+                        <th>Related Channels</th>
+                        <th>Matched Evidence</th>
+                        <th>Risk Level</th>
+                        <th>Confidence</th>
+                        <th>Detected At</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="correlation-table-body">
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <div>
+                                <span>🔗</span>
+                                <h3>No Correlations Available</h3>
+                                <p>
+                                    Correlation records will appear here
+                                    when related security events are identified.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- CORRELATION DETAILS -->
+    <div class="content-card">
+
+        <div class="card-header">
+            <h2>Correlation Analysis Details</h2>
+        </div>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Correlation ID</span>
+                <strong id="correlation-detail-id">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Correlation Type</span>
+                <strong id="correlation-detail-type">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Risk Level</span>
+                <strong id="correlation-detail-risk">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Confidence Score</span>
+                <strong id="correlation-detail-confidence">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Related Event Count</span>
+                <strong id="correlation-detail-events">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>First Observed</span>
+                <strong id="correlation-detail-first-seen">—</strong>
+            </div>
+
+        </div>
+
+        <div class="detail-description">
+            <h3>Evidence Summary</h3>
+            <p id="correlation-detail-evidence">
+                Select a correlation record to view its evidence summary.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ================================= -->
+        <!-- 5. INCIDENT REPORTS -->
+        <!-- ================================= -->
+
+       <!-- PAGE 5: INCIDENT REPORTS -->
+<section id="reports-page" class="page-section" hidden>
+
+    <div class="page-header">
+        <div>
+            <h1>Incident Reports</h1>
+            <p>Generate, organise and review security incident reports.</p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="stats-grid reports-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <div class="stat-info">
+                <h3>Total Reports</h3>
+                <p id="total-reports">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+                <h3>Generated Reports</h3>
+                <p id="generated-reports">0</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REPORT GENERATION -->
+    <div class="content-card report-generation-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Generate Incident Report</h2>
+                <p>Create a structured report from available security records.</p>
+            </div>
+            <span class="status-badge">Report Centre</span>
+        </div>
+
+        <div class="report-generation-content">
+
+            <div class="report-generation-info">
+                <div class="report-large-icon">📑</div>
+                <div>
+                    <h3>Security Incident Report</h3>
+                    <p>
+                        Reports can include incident information,
+                        risk assessment, detected evidence,
+                        findings and recommended actions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="report-generation-action">
+                <button
+                    type="button"
+                    id="generate-report-btn"
+                    disabled
+                    title="Report generation will be enabled after backend integration."
+                >
+                    <span>＋</span> Generate Report
+                </button>
+
+                <p>Report generation will be enabled after backend integration.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT SEARCH -->
+    <div class="content-card report-list-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Incident Report Records</h2>
+                <p>View and manage previously generated reports.</p>
+            </div>
+
+            <span class="count-label" id="report-count">0 Reports</span>
+        </div>
+
+        <div class="report-toolbar">
+
+            <div class="report-search-box">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    id="report-search"
+                    placeholder="Search by report ID or incident..."
+                    aria-label="Search incident reports"
+                >
+            </div>
+
+        </div>
+
+        <!-- REPORT TABLE -->
+        <div class="table-container">
+
+            <table class="reports-table">
+
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Incident Type</th>
+                        <th>Risk Level</th>
+                        <th>Generated At</th>
+                        <th>Report Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="report-table-body">
+
+                    <tr>
+                        <td colspan="6" class="report-empty-state">
+                            <div class="report-empty-content">
+                                <span>📂</span>
+                                <h3>No Reports Available</h3>
+                                <p>
+                                    Generated incident reports will appear here
+                                    once report data is available.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT CONTENT PREVIEW -->
+    <div class="content-card report-preview-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Report Preview</h2>
+                <p>Preview the contents of a selected incident report.</p>
+            </div>
+        </div>
+
+        <div class="report-preview-empty">
+
+            <div class="report-preview-icon">📋</div>
+
+            <h3>No Report Selected</h3>
+
+            <p>
+                Select an available report to view its details,
+                findings and recommended actions.
+            </p>
+
+        </div>
+
+        <div class="report-preview-sections">
+
+            <div class="report-preview-item">
+                <span>Report ID</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="report-preview-item">
+                <span>Incident Summary</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="report-preview-item">
+                <span>Risk Assessment</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="report-preview-item">
+                <span>Evidence Summary</span>
+                <strong>—</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- ================================= -->
+        <!-- 6. EVIDENCE MANAGEMENT -->
+        <!-- ================================= -->
+
+       <!-- PAGE 6: EVIDENCE MANAGEMENT -->
+<section id="evidence-page" class="page-section" hidden>
+
+    <div class="page-header">
+        <div>
+            <h1>Evidence Management</h1>
+            <p>Organise, document and review evidence associated with security incidents.</p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="stats-grid evidence-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📁</div>
+            <div class="stat-info">
+                <h3>Total Evidence</h3>
+                <p id="total-evidence">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✔️</div>
+            <div class="stat-info">
+                <h3>Verified Evidence</h3>
+                <p id="verified-evidence">0</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ADD EVIDENCE FORM -->
+    <div class="content-card evidence-form-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Add Evidence</h2>
+                <p>Record evidence details for future investigation and review.</p>
+            </div>
+            <span class="status-badge">Evidence Registry</span>
+        </div>
+
+        <form id="evidence-form">
+
+            <div class="evidence-form-grid">
+
+                <div class="form-group">
+                    <label for="evidence-name">Evidence Name</label>
+                    <input
+                        type="text"
+                        id="evidence-name"
+                        name="evidence_name"
+                        placeholder="Enter evidence name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="evidence-type">Evidence Type</label>
+                    <select id="evidence-type" name="evidence_type" required>
+                        <option value="">Select evidence type</option>
+                        <option value="url">URL</option>
+                        <option value="email">Email</option>
+                        <option value="qr">QR Code</option>
+                        <option value="log">Log Record</option>
+                        <option value="screenshot">Screenshot</option>
+                        <option value="document">Document</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group evidence-description-group">
+                    <label for="evidence-description">Description</label>
+                    <textarea
+                        id="evidence-description"
+                        name="description"
+                        rows="4"
+                        placeholder="Describe the evidence and its relevance..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group evidence-file-group">
+                    <label for="evidence-file">Upload Evidence File</label>
+                    <input
+                        type="file"
+                        id="evidence-file"
+                        name="evidence_file"
+                    >
+                    <small>File storage and validation will be handled during backend integration.</small>
+                </div>
+
+            </div>
+
+            <div class="evidence-form-footer">
+                <p>Evidence submission will be enabled after backend integration.</p>
+
+                <button type="submit" id="add-evidence-btn" disabled>
+                    + Add Evidence
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- EVIDENCE RECORDS -->
+    <div class="content-card evidence-records-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Evidence Records</h2>
+                <p>Review evidence registered in the system.</p>
+            </div>
+
+            <span class="count-label" id="evidence-count">0 Records</span>
+        </div>
+
+        <div class="evidence-toolbar">
+
+            <div class="evidence-search-box">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    id="evidence-search"
+                    placeholder="Search evidence by name or ID..."
+                    aria-label="Search evidence records"
+                >
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="evidence-table">
+
+                <thead>
+                    <tr>
+                        <th>Evidence ID</th>
+                        <th>Evidence Name</th>
+                        <th>Evidence Type</th>
+                        <th>Description</th>
+                        <th>Verification Status</th>
+                        <th>Added At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="evidence-table-body">
+
+                    <tr>
+                        <td colspan="6" class="evidence-empty-state">
+                            <div>
+                                <span>📂</span>
+                                <h3>No Evidence Available</h3>
+                                <p>
+                                    Evidence records will appear here
+                                    when evidence has been registered.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- EVIDENCE DETAILS -->
+    <div class="content-card evidence-details-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Evidence Details</h2>
+                <p>Review the information associated with a selected evidence record.</p>
+            </div>
+        </div>
+
+        <div class="evidence-details-grid">
+
+            <div class="evidence-detail-item">
+                <span>Evidence ID</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="evidence-detail-item">
+                <span>Evidence Name</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="evidence-detail-item">
+                <span>Evidence Type</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="evidence-detail-item">
+                <span>Verification Status</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="evidence-detail-item">
+                <span>Associated Incident</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="evidence-detail-item">
+                <span>Recorded At</span>
+                <strong>—</strong>
+            </div>
+
+        </div>
+
+        <div class="evidence-detail-description">
+            <h3>Description</h3>
+            <p>No evidence record selected.</p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- ================================= -->
+        <!-- 7. DETECTION HISTORY -->
+        <!-- ================================= -->
+<!-- PAGE 7: DETECTION HISTORY -->
+<section id="history-page" class="page-section" hidden>
+
+    <div class="page-header">
+        <div>
+            <h1>Detection History</h1>
+            <p>Review and track previously recorded security detections.</p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="stats-grid history-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-info">
+                <h3>Total Records</h3>
+                <p id="history-total">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <div class="stat-info">
+                <h3>High-Risk Records</h3>
+                <p id="history-high-risk">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+                <h3>Suspicious Records</h3>
+                <p id="history-suspicious">0</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HISTORY RECORDS -->
+    <div class="content-card history-records-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Detection Records</h2>
+                <p>Search and filter previously recorded detection activity.</p>
+            </div>
+
+            <span class="count-label" id="history-count">0 Records</span>
+        </div>
+
+        <!-- SEARCH AND FILTERS -->
+        <div class="history-filter-panel">
+
+            <div class="history-search-group">
+                <label for="history-search">Search Records</label>
+
+                <div class="history-search-box">
+                    <span>🔍</span>
+                    <input
+                        type="search"
+                        id="history-search"
+                        placeholder="Search by scan ID or record..."
+                    >
+                </div>
+            </div>
+
+            <div class="history-filter-group">
+                <label for="history-type-filter">Detection Type</label>
+
+                <select id="history-type-filter">
+                    <option value="">All Types</option>
+                    <option value="url">URL</option>
+                    <option value="email">Email</option>
+                    <option value="qr">QR</option>
+                    <option value="auth_log">Auth Log</option>
+                </select>
+            </div>
+
+            <div class="history-filter-group">
+                <label for="history-risk-filter">Risk Level</label>
+
+                <select id="history-risk-filter">
+                    <option value="">All Risk Levels</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>Detection Type</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Final Verdict</th>
+                        <th>Status</th>
+                        <th>Scanned At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="history-table-body">
+
+                    <tr>
+                        <td colspan="7" class="history-empty-state">
+                            <div>
+                                <span>🗂️</span>
+                                <h3>No Detection Records</h3>
+                                <p>
+                                    Previous detection records will appear here
+                                    when scan history is available.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="history-footer">
+            <p>
+                Detection history displays previously recorded events.
+                Empty or unavailable data does not indicate that an event was safe.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- SELECTED RECORD DETAILS -->
+    <div class="content-card history-details-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Detection Details</h2>
+                <p>Review the information associated with a selected record.</p>
+            </div>
+        </div>
+
+        <div class="history-details-grid">
+
+            <div class="history-detail-item">
+                <span>Scan ID</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="history-detail-item">
+                <span>Detection Type</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="history-detail-item">
+                <span>Risk Score</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="history-detail-item">
+                <span>Confidence Score</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="history-detail-item">
+                <span>Risk Level</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="history-detail-item">
+                <span>Final Verdict</span>
+                <strong>—</strong>
+            </div>
+
+        </div>
+
+        <div class="history-detail-description">
+            <h3>Findings</h3>
+            <p>No detection record selected.</p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- ================================= -->
+        <!-- 8. DUPLICATE THREAT DETECTION -->
+        <!-- ================================= -->
+
+        <!-- PAGE 8: DUPLICATE THREAT DETECTION -->
+<section id="duplicates-page" class="page-section" hidden>
+
+    <div class="page-header">
+        <div>
+            <h1>Duplicate Threat Detection</h1>
+            <p>Identify and review potentially repeated threat records across detection channels.</p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="stats-grid duplicate-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🔁</div>
+            <div class="stat-info">
+                <h3>Total Duplicates</h3>
+                <p id="duplicate-total">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔎</div>
+            <div class="stat-info">
+                <h3>Pending Review</h3>
+                <p id="duplicate-review">0</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✔️</div>
+            <div class="stat-info">
+                <h3>Confirmed Duplicates</h3>
+                <p id="duplicate-confirmed">0</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- EXPLANATION -->
+    <div class="content-card duplicate-overview-card">
+
+        <div class="card-header">
+            <h2>Duplicate Detection Overview</h2>
+            <span class="status-badge">Review Centre</span>
+        </div>
+
+        <p>
+            Duplicate detection compares available threat records to identify
+            possible repetitions using matching indicators such as URLs,
+            email attributes, QR destinations and other available evidence.
+        </p>
+
+        <div class="duplicate-process">
+
+            <div class="duplicate-process-item">
+                <span>📥</span>
+                <h3>Detection Records</h3>
+                <p>Available security events</p>
+            </div>
+
+            <div class="duplicate-process-arrow">→</div>
+
+            <div class="duplicate-process-item">
+                <span>🔍</span>
+                <h3>Comparison</h3>
+                <p>Matching evidence</p>
+            </div>
+
+            <div class="duplicate-process-arrow">→</div>
+
+            <div class="duplicate-process-item">
+                <span>📋</span>
+                <h3>Review</h3>
+                <p>Duplicate verification</p>
+            </div>
+
+        </div>
+
+        <div class="duplicate-info-note">
+            <strong>Important:</strong>
+            Similar records are not automatically confirmed duplicates.
+            Matching evidence must be reviewed before confirmation.
+        </div>
+
+    </div>
+
+    <!-- DUPLICATE RECORDS -->
+    <div class="content-card duplicate-records-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Duplicate Records</h2>
+                <p>Search and review potentially repeated threat records.</p>
+            </div>
+
+            <span class="count-label" id="duplicate-count">0 Records</span>
+        </div>
+
+        <div class="duplicate-search-box">
+            <span>🔍</span>
+            <input
+                type="search"
+                id="duplicate-search"
+                placeholder="Search by duplicate ID or detection type..."
+                aria-label="Search duplicate records"
+            >
+        </div>
+
+        <div class="table-container">
+
+            <table class="duplicate-table">
+
+                <thead>
+                    <tr>
+                        <th>Duplicate Group ID</th>
+                        <th>Detection Type</th>
+                        <th>Matching Indicator</th>
+                        <th>Related Records</th>
+                        <th>Confidence</th>
+                        <th>Review Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="duplicate-table-body">
+
+                    <tr>
+                        <td colspan="6" class="duplicate-empty-state">
+                            <div>
+                                <span>📂</span>
+                                <h3>No Duplicate Records</h3>
+                                <p>
+                                    Potential duplicate groups will appear here
+                                    when matching records are available.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- DUPLICATE DETAILS -->
+    <div class="content-card duplicate-details-card">
+
+        <div class="card-header">
+            <div>
+                <h2>Duplicate Review Details</h2>
+                <p>Inspect the evidence associated with a selected duplicate group.</p>
+            </div>
+        </div>
+
+        <div class="duplicate-details-grid">
+
+            <div class="duplicate-detail-item">
+                <span>Duplicate Group ID</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="duplicate-detail-item">
+                <span>Detection Type</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="duplicate-detail-item">
+                <span>Matching Indicator</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="duplicate-detail-item">
+                <span>Related Record Count</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="duplicate-detail-item">
+                <span>Confidence Score</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="duplicate-detail-item">
+                <span>Review Status</span>
+                <strong>—</strong>
+            </div>
+
+        </div>
+
+        <div class="duplicate-evidence-section">
+            <h3>Matching Evidence</h3>
+            <p>No duplicate group selected.</p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- ================================= -->
+        <!-- 9. CAMPAIGN DETECTION -->
+        <!-- ================================= -->
+
+      
+<section id="campaigns-page" class="page-section">
+
+    <div class="page-header">
+        <h1>Campaign Detection</h1>
+        <p>
+            Identify and monitor related threat records that may be part of
+            a larger coordinated campaign.
+        </p>
+    </div>
+
+    <!-- Campaign Summary -->
+    <div class="campaign-summary-grid">
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <span>Total Campaigns</span>
+            </div>
+            <h2 id="campaign-total">—</h2>
+            <p>Campaign records identified</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <span>Active Campaigns</span>
+            </div>
+            <h2 id="campaign-active">—</h2>
+            <p>Campaigns currently under monitoring</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <span>Related Threat Records</span>
+            </div>
+            <h2 id="campaign-threats">—</h2>
+            <p>Records associated with campaigns</p>
+        </div>
+
+    </div>
+
+    <!-- Campaign Overview -->
+    <div class="campaign-overview-card">
+
+        <div class="section-heading">
+            <h2>Campaign Overview</h2>
+            <span class="status-label">Monitoring</span>
+        </div>
+
+        <p>
+            Campaign Detection groups potentially related threat records
+            using shared indicators such as URLs, email addresses, domains,
+            QR destinations and other available evidence.
+        </p>
+
+        <div class="campaign-flow">
+
+            <div class="campaign-flow-node">
+                <div class="flow-icon">01</div>
+                <h3>Threat Records</h3>
+                <p>Collect detection records</p>
+            </div>
+
+            <div class="campaign-flow-arrow">→</div>
+
+            <div class="campaign-flow-node">
+                <div class="flow-icon">02</div>
+                <h3>Indicator Matching</h3>
+                <p>Compare shared evidence</p>
+            </div>
+
+            <div class="campaign-flow-arrow">→</div>
+
+            <div class="campaign-flow-node">
+                <div class="flow-icon">03</div>
+                <h3>Campaign Grouping</h3>
+                <p>Review related records</p>
+            </div>
+
+        </div>
+
+        <div class="campaign-note">
+            <strong>Important:</strong>
+            Similar indicators alone do not prove that records belong to
+            the same campaign. Campaign relationships require supporting
+            evidence and review.
+        </div>
+
+    </div>
+
+    <!-- Campaign Records -->
+    <div class="campaign-records-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Campaign Records</h2>
+                <p>Search and review detected campaign groups.</p>
+            </div>
+        </div>
+
+        <div class="campaign-search-container">
+            <input
+                type="search"
+                id="campaign-search"
+                placeholder="Search by campaign ID, name or status..."
+                aria-label="Search campaign records"
+            >
+        </div>
+
+        <div class="table-container">
+            <table class="campaign-table">
+
+                <thead>
+                    <tr>
+                        <th>Campaign ID</th>
+                        <th>Campaign Name</th>
+                        <th>Related Channels</th>
+                        <th>Threat Records</th>
+                        <th>Risk Level</th>
+                        <th>First Observed</th>
+                        <th>Last Observed</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="campaign-table-body">
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            No campaign records available yet.
+                            Campaign data will appear here after analysis.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Campaign Details -->
+    <div class="campaign-details-card">
+
+        <div class="section-heading">
+            <h2>Campaign Details</h2>
+        </div>
+
+        <p class="details-description">
+            Select a campaign record to view its available information.
+        </p>
+
+        <div class="campaign-details-grid">
+
+            <div class="detail-item">
+                <span>Campaign ID</span>
+                <strong id="campaign-detail-id">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Campaign Name</span>
+                <strong id="campaign-detail-name">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Campaign Status</span>
+                <strong id="campaign-detail-status">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Related Records</span>
+                <strong id="campaign-detail-records">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Detection Channels</span>
+                <strong id="campaign-detail-channels">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Risk Level</span>
+                <strong id="campaign-detail-risk">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>First Observed</span>
+                <strong id="campaign-detail-first-seen">—</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Last Observed</span>
+                <strong id="campaign-detail-last-seen">—</strong>
+            </div>
+
+        </div>
+
+        <div class="campaign-evidence">
+            <h3>Supporting Evidence</h3>
+            <p id="campaign-detail-evidence">
+                No campaign evidence selected.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

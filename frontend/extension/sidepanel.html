@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCAMORYX</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div class="brand">
+                <h1>SCAMORYX</h1>
+                <p>Unified Threat Detection</p>
+            </div>
+
+            <span class="status">● Protection Active</span>
+        </header>
+
+        <main class="main-content">
+
+            <!-- Home -->
+            <section class="page active" id="home">
+
+                <div class="welcome-card">
+                    <p class="welcome-text">WELCOME TO SCAMORYX</p>
+                    <h2>Your Digital Safety Starts Here</h2>
+                    <p>
+                        Detect suspicious URLs, QR codes, phishing emails
+                        and security log anomalies in one unified platform.
+                    </p>
+                </div>
+
+                <h2 class="section-title">Security Tools</h2>
+
+                <div class="tools-grid">
+
+                    <div class="tool-card url-card">
+                        <span class="tool-number">01</span>
+                        <h3>URL Scanner</h3>
+                        <p>Check suspicious or unknown website links.</p>
+                        <button class="open-tool" data-page="url">Scan URL →</button>
+                    </div>
+
+                    <div class="tool-card qr-card">
+                        <span class="tool-number">02</span>
+                        <h3>QR Scanner</h3>
+                        <p>Inspect QR codes and identify potential fraud.</p>
+                        <button class="open-tool" data-page="qr">Scan QR →</button>
+                    </div>
+
+                    <div class="tool-card email-card">
+                        <span class="tool-number">03</span>
+                        <h3>Email Scanner</h3>
+                        <p>Identify suspicious emails and phishing indicators.</p>
+                        <button class="open-tool" data-page="email">Scan Email →</button>
+                    </div>
+
+                    <div class="tool-card logs-card">
+                        <span class="tool-number">04</span>
+                        <h3>Security Logs</h3>
+                        <p>Monitor unusual login activity and security events.</p>
+                        <button class="open-tool" data-page="logs">View Logs →</button>
+                    </div>
+
+                </div>
+
+                <!-- Recent Cybersecurity News -->
+                <section class="news-section">
+                    <h2>Recent Cybersecurity News</h2>
+
+                    <div class="news-card">
+                        <span class="news-label">THREAT UPDATES</span>
+                        <h3>Latest Cybersecurity Alerts</h3>
+                        <p>
+                            Stay informed about emerging phishing attacks,
+                            online scams and cybersecurity threats.
+                        </p>
+                        <a href="https://www.cert-in.org.in/" target="_blank">
+                            Explore Security Updates →
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Web Dashboard -->
+                <section class="dashboard-section">
+                    <h3>Need a detailed security overview?</h3>
+                    <p>
+                        Explore incident reports, security logs,
+                        threat history and evidence management.
+                    </p>
+                    <a href="YOUR_DASHBOARD_URL" target="_blank" class="dashboard-link">
+                        Open Web Dashboard →
+                    </a>
+                </section>
+
+            </section>
+
+            <!-- URL Scanner -->
+            <section class="page" id="url">
+
+                <button class="back-button" data-page="home">← Back</button>
+
+                <div class="scanner-heading">
+                    <span class="scanner-tag">SECURITY TOOL 01</span>
+                    <h2>URL Scanner</h2>
+                    <p>Check a website link for suspicious activity and potential threats.</p>
+                </div>
+
+                <div class="scanner-card">
+                    <div class="scanner-icon">🔗</div>
+
+                    <h3>Enter Website URL</h3>
+                    <p>Paste the link you want SCAMORYX to analyse.</p>
+
+                    <label for="url-input">Website URL</label>
+                    <input type="url" id="url-input" placeholder="https://example.com">
+
+                    <button class="primary-button" id="url-scan-button">
+                        Analyse URL →
+                    </button>
+                </div>
+
+                <div class="result-box" id="url-result">
+                    <span class="result-heading">SCAN RESULT</span>
+                    <p>Your URL analysis result will appear here.</p>
+                </div>
+
+                <p class="scanner-note">
+                    SCAMORYX checks URLs for indicators of suspicious activity.
+                </p>
+
+            </section>
+
+            <!-- QR Scanner -->
+            <section class="page" id="qr">
+
+                <button class="back-button" data-page="home">← Back</button>
+
+                <div class="scanner-heading">
+                    <span class="scanner-tag">SECURITY TOOL 02</span>
+                    <h2>QR Code Scanner</h2>
+                    <p>Inspect QR codes and identify potentially suspicious payment links.</p>
+                </div>
+
+                <div class="scanner-card">
+                    <div class="scanner-icon">▦</div>
+
+                    <h3>Upload QR Code</h3>
+                    <p>Select or paste a QR code image for analysis.</p>
+
+                    <label for="qr-input">Choose QR Code Image</label>
+
+                    <input type="file" id="qr-input" accept="image/*">
+
+                    <!-- Paste QR Image -->
+                    <div class="qr-paste-area" id="qr-paste-area" tabindex="0">
+                        <div class="paste-icon">📋</div>
+                        <h4>Or Paste QR Image Here</h4>
+                        <p>Copy a QR code image and press Ctrl + V here.</p>
+                    </div>
+
+                    <!-- QR Image Preview -->
+                    <div id="qr-preview-container" class="qr-preview-container" hidden>
+                        <p>Selected QR Code Preview</p>
+
+                        <img id="qr-preview" alt="Selected QR code preview">
+
+                        <button type="button" id="qr-remove-button">
+                            Remove Image
+                        </button>
+                    </div>
+
+                    <!-- Analyse QR -->
+                    <button class="primary-button" id="qr-scan-button">
+                        Analyse QR Code →
+                    </button>
+
+                </div>
+
+                <!-- QR Scan Result -->
+                <div class="result-box" id="qr-result">
+                    <span class="result-heading">SCAN RESULT</span>
+                    <p>Your QR code analysis result will appear here.</p>
+                </div>
+
+                <p class="scanner-note">
+                    SCAMORYX aims to identify suspicious QR destinations and payment indicators.
+                </p>
+
+            </section>
+
+            <!-- Email Scanner -->
+            <section class="page" id="email">
+
+                <button class="back-button" data-page="home">← Back</button>
+
+                <div class="scanner-heading">
+                    <span class="scanner-tag">SECURITY TOOL 03</span>
+                    <h2>Email Phishing Scanner</h2>
+                    <p>Inspect suspicious emails and identify potential phishing attempts.</p>
+                </div>
+
+                <div class="scanner-card">
+
+                    <div class="scanner-icon">✉️</div>
+
+                    <h3>Analyse Email Content</h3>
+                    <p>Enter the email details you want SCAMORYX to inspect.</p>
+                    <div class="email-tip">
+                        💡 <strong>Tip:</strong> Copy all email details first!
+                        <br><br>
+                        Windows: Press <strong>Win + V</strong> to access Clipboard History.
+                        <br>
+                        Mac: Use your clipboard manager to access copied items.
+                    </div>
+
+                    <label for="sender-input">Sender Email Address</label>
+                    <input type="email" id="sender-input" placeholder="example@domain.com">
+
+                    <label for="subject-input">Email Subject</label>
+                    <input type="text" id="subject-input" placeholder="Enter email subject">
+
+                    <label for="email-input">Email Content</label>
+                    <textarea id="email-input" placeholder="Paste the complete email content here..."
+                        rows="6"></textarea>
+
+                    <button class="primary-button" id="email-scan-button">
+                        Analyse Email →
+                    </button>
+
+                </div>
+
+                <div id="email-result" class="result-box">
+                    <span class="result-heading">SCAN RESULT</span>
+                    <p>Your email analysis result will appear here.</p>
+                </div>
+
+                <p class="scanner-note">
+                    SCAMORYX checks email content for suspicious links, language and phishing indicators.
+                </p>
+
+            </section>
+
+            <!-- Security Logs -->
+            <section class="page" id="logs">
+
+                <button class="back-button" data-page="home">
+                    ← Back
+                </button>
+
+                <h2>Security Logs</h2>
+                <p>Review authentication and security events.</p>
+
+                <div class="empty-state">
+                    No security logs available yet.
+                </div>
+
+            </section>
+
+            <!-- Detection History -->
+            <section class="page" id="history">
+
+                <button class="back-button" data-page="home">
+                    ← Back
+                </button>
+
+                <h2>Detection History</h2>
+                <p>View your previous threat scans.</p>
+
+                <div class="empty-state">
+                    No detection history available yet.
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            SCAMORYX · Unified Digital Protection
+        </footer>
+
+    </div>
+
+    <script src="sidepanel.js"></script>
+
+</body>
+
+</html>
