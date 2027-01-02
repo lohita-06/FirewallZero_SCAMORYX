@@ -244,3 +244,77 @@ ALTER TABLE public.duplicate_matches ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.campaigns ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.campaign_threats ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.campaign_incidents ENABLE ROW LEVEL SECURITY;
+
+-- ==========================================
+-- SCAMORYX DATABASE UPDATES
+-- Additional columns, constraints and indexes
+-- ==========================================
+
+-- 1. Additional scan result fields
+ALTER TABLE public.scans
+ADD COLUMN IF NOT EXISTS confidence_score NUMERIC,
+ADD COLUMN IF NOT EXISTS threat_categories JSONB DEFAULT '[]'::jsonb,
+ADD COLUMN IF NOT EXISTS findings JSONB DEFAULT '[]'::jsonb,
+ADD COLUMN IF NOT EXISTS checks_performed JSONB DEFAULT '[]'::jsonb,
+ADD COLUMN IF NOT EXISTS checks_unavailable JSONB DEFAULT '[]'::jsonb,
+ADD COLUMN IF NOT EXISTS scoring_version TEXT,
+ADD COLUMN IF NOT EXISTS recommended_actions JSONB DEFAULT '[]'::jsonb,
+ADD COLUMN IF NOT EXISTS status TEXT;
+
+-- 2. Additional anomaly fields
+ALTER TABLE public.anomalies
+ADD COLUMN IF NOT EXISTS anomaly_description TEXT,
+ADD COLUMN IF NOT EXISTS anomaly_status TEXT;
+
+-- 3. Additional correlation fields
+ALTER TABLE public.correlations
+ADD COLUMN IF NOT EXISTS related_event_ids UUID[] DEFAULT '{}',
+ADD COLUMN IF NOT EXISTS related_scan_ids UUID[] DEFAULT '{}',
+ADD COLUMN IF NOT EXISTS related_anomaly_ids UUID[] DEFAULT '{}';
+
+-- 4. QR fields present in the GitHub table definition
+ALTER TABLE public.qr_scan_details
+ADD COLUMN IF NOT EXISTS qr_decoded_content TEXT,
+ADD COLUMN IF NOT EXISTS qr_type TEXT,
+ADD COLUMN IF NOT EXISTS upi_id TEXT,
+ADD COLUMN IF NOT EXISTS payee_name TEXT,
+ADD COLUMN IF NOT EXISTS payment_amount NUMERIC,
+ADD COLUMN IF NOT EXISTS currency TEXT,
+ADD COLUMN IF NOT EXISTS payment_note TEXT;
+
+-- 5. Confidence score validation (safe to rerun)
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conrelid = 'public.scans'::regclass
+          AND conname = 'scans_confidence_score_check'
+    ) THEN
+        ALTER TABLE public.scans
+        ADD CONSTRAINT scans_confidence_score_check
+        CHECK (confidence_score >= 0 AND confidence_score <= 100);
+    END IF;
+END $$;
+
+-- 6. Performance indexes
+CREATE INDEX IF NOT EXISTS idx_scans_scanned_at
+ON public.scans(scanned_at);
+
+CREATE INDEX IF NOT EXISTS idx_scans_scan_type
+ON public.scans(scan_type);
+
+CREATE INDEX IF NOT EXISTS idx_scans_risk_level
+ON public.scans(risk_level);
+
+CREATE INDEX IF NOT EXISTS idx_detections_detection_type
+ON public.detections(detection_type);
+
+CREATE INDEX IF NOT EXISTS idx_detections_detected_at
+ON public.detections(detected_at);
+
+CREATE INDEX IF NOT EXISTS idx_incidents_status
+ON public.incidents(incident_status);
+
+CREATE INDEX IF NOT EXISTS idx_auth_events_timestamp
+ON public.auth_events(login_timestamp);
